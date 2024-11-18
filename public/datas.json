@@ -1,0 +1,119 @@
+[
+    {
+      "id": 1,
+      "adventureTitle": "Mountain Treks",
+      "image": "https://i.ibb.co.com/xXRgThb/mountain1.webp",
+      "categoryName": "Hiking & Trekking",
+      "shortDescription": "Embark on thrilling mountain treks with breathtaking views and challenging trails.",
+      "adventureCost": 1200,
+      "bookingAvailability": true,
+      "location": "Himalayas, Nepal",
+      "duration": "7 Days",
+      "adventureLevel": "Intermediate",
+      "includedItems": [
+        "Guide",
+        "Meals",
+        "Trekking Gear",
+        "First Aid Kit"
+      ],
+      "ecoFriendlyFeatures": [
+        "Leave No Trace Policy",
+        "Reusable Supplies",
+        "Eco-Friendly Lodging"
+      ],
+      "maxGroupSize": 12,
+      "specialInstructions": [
+        "Pack light but carry essentials.",
+        "Acclimatize to high altitudes before trekking.",
+        "Follow all safety guidelines."
+      ]
+    },
+    {
+      "id": 2,
+      "adventureTitle": "Ocean Dives",
+      "image": "https://i.ibb.co.com/3dd5JFb/ocain1.jpg",
+      "categoryName": "Scuba Diving",
+      "shortDescription": "Explore vibrant underwater ecosystems and experience the magic of the ocean.",
+      "adventureCost": 1500,
+      "bookingAvailability": true,
+      "location": "Great Barrier Reef, Australia",
+      "duration": "5 Days",
+      "adventureLevel": "Advanced",
+      "includedItems": [
+        "Diving Equipment",
+        "Professional Diver",
+        "Marine Life Orientation",
+        "Boat Transfers"
+      ],
+      "ecoFriendlyFeatures": [
+        "Coral-Friendly Sunscreen Policy",
+        "Marine Conservation Support",
+        "Zero Plastic Policy"
+      ],
+      "maxGroupSize": 8,
+      "specialInstructions": [
+        "Must have a diving certification.",
+        "Avoid touching marine life.",
+        "Stay hydrated and rest between dives."
+      ]
+    },
+    {
+      "id": 3,
+      "adventureTitle": "Wildlife Safaris",
+      "image": "https://i.ibb.co.com/K7rHrJL/wild1.jpg",
+      "categoryName": "Safari Tours",
+      "shortDescription": "Witness majestic wildlife in their natural habitats on guided safaris.",
+      "adventureCost": 900,
+      "bookingAvailability": true,
+      "location": "Serengeti, Tanzania",
+      "duration": "4 Days",
+      "adventureLevel": "Easy",
+      "includedItems": [
+        "Safari Vehicle",
+        "Professional Guide",
+        "Park Permits",
+        "Meals"
+      ],
+      "ecoFriendlyFeatures": [
+        "Solar-Powered Camps",
+        "Wildlife Conservation Fee",
+        "Recyclable Packaging"
+      ],
+      "maxGroupSize": 15,
+      "specialInstructions": [
+        "Wear neutral-colored clothing.",
+        "Respect wildlife and maintain distance.",
+        "Avoid loud noises during safaris."
+      ]
+    },
+    {
+      "id": 4,
+      "adventureTitle": "Forest Expeditions",
+      "image": "https://i.ibb.co.com/yNXnGrL/forest1.jpg",
+      "categoryName": "Nature Expeditions",
+      "shortDescription": "Immerse yourself in dense forests and discover hidden wonders of nature.",
+      "adventureCost": 1100,
+      "bookingAvailability": false,
+      "location": "Amazon Rainforest, Brazil",
+      "duration": "6 Days",
+      "adventureLevel": "Advanced",
+      "includedItems": [
+        "Professional Guide",
+        "Camping Gear",
+        "Meals",
+        "Safety Equipment"
+      ],
+      "ecoFriendlyFeatures": [
+        "Sustainable Camping Practices",
+        "Reusable Water Bottles",
+        "Support for Local Communities"
+      ],
+      "maxGroupSize": 10,
+      "specialInstructions": [
+        "Carry insect repellent.",
+        "Stay hydrated and wear comfortable clothing.",
+        "Follow the guide’s instructions at all times."
+      ]
+    }
+  ]
+  

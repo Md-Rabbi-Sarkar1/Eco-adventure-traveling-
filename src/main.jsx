@@ -10,6 +10,8 @@ import ErrorElement from './ErrorElement.jsx';
 import Home from './Pages/Home.jsx'
 import Register from './Pages/Register.jsx';
 import Login from './Pages/Login.jsx';
+import Data from './Pages/Data.jsx';
+import Details from './Pages/Details.jsx';
 
 const router = createBrowserRouter([
   {
@@ -20,6 +22,7 @@ const router = createBrowserRouter([
       {
         path:'/',
         element: <Home></Home>,
+        loader:() => fetch('datas.json')
       },
       {
         path:'login',
@@ -28,6 +31,11 @@ const router = createBrowserRouter([
       {
         path:'register',
         element:<Register></Register>
+      },
+      {
+        path:'/details/:ids',
+        element:<Details></Details>,
+        loader:() => fetch('datas.json')
       }
     ]
   },
