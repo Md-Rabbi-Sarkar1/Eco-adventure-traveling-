@@ -1,9 +1,16 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import 'animate.css';
+import { AuthContext } from '../Provider/AuthProvider';
 
 
 export default function Register() {
+  const {signInWithGoogle,user,loading,SetLoading} = useContext(AuthContext)
+  const signGoogle =()=>{
+    signInWithGoogle()
+    .then(result=>console.log(result))
+    .catch(error=>console.log(error.massege))
+  }
   return (
     <div  className="hero bg-base-200 min-h-screen">
     <div className="hero-content flex-col ">
@@ -45,7 +52,7 @@ export default function Register() {
             <Link to= '/login'><button className='rounded bg-slate-200 p-1'>login</button></Link>
           </div>
           <div className="form-control mt-6">
-            <button className="btn btn-primary">With Google</button>
+            <button onClick={signGoogle} className="btn btn-primary">With Google</button>
           </div>
           <div className="form-control mt-6">
             <button className="btn btn-primary">Register</button>

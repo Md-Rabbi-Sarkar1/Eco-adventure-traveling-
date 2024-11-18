@@ -12,6 +12,8 @@ import Register from './Pages/Register.jsx';
 import Login from './Pages/Login.jsx';
 import Data from './Pages/Data.jsx';
 import Details from './Pages/Details.jsx';
+import AuthProvider from './Provider/AuthProvider.jsx';
+import PrivateRoute from './PrivateRoute/PrivateRoute.jsx';
 
 const router = createBrowserRouter([
   {
@@ -34,7 +36,7 @@ const router = createBrowserRouter([
       },
       {
         path:'/details/:ids',
-        element:<Details></Details>,
+        element:<PrivateRoute><Details></Details></PrivateRoute>,
         loader:() => fetch('datas.json')
       }
     ]
@@ -43,6 +45,10 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+        <AuthProvider>
+      <RouterProvider router={router}>
+      </RouterProvider>
+   
+    </AuthProvider>
   </StrictMode>,
 )
