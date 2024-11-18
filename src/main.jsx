@@ -8,6 +8,8 @@ import {
 import Layout from './Layout/Layout.jsx';
 import ErrorElement from './ErrorElement.jsx';
 import Home from './Pages/Home.jsx'
+import Register from './Pages/Register.jsx';
+import Login from './Pages/Login.jsx';
 
 const router = createBrowserRouter([
   {
@@ -18,6 +20,14 @@ const router = createBrowserRouter([
       {
         path:'/',
         element: <Home></Home>,
+      },
+      {
+        path:'login',
+        element:<Login></Login>
+      },
+      {
+        path:'register',
+        element:<Register></Register>
       }
     ]
   },
