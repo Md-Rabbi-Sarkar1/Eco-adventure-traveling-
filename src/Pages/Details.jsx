@@ -24,6 +24,7 @@ export default function Details() {
         <h1>ecoFriendlyFeatures:{ecoFriendlyFeatures.map(i=><button className=' mx-2'>{i}</button>)}</h1>
         <h1>maxGroupSize:{maxGroupSize}</h1>
         <h1>specialInstructions:{specialInstructions.map(i=><button className=' mx-2'>{i}</button>)}</h1>
+        <button className='btn'>Talk with Expart</button>
 
     </div>
   )

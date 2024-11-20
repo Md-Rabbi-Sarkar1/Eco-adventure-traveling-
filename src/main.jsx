@@ -14,6 +14,8 @@ import Data from './Pages/Data.jsx';
 import Details from './Pages/Details.jsx';
 import AuthProvider from './Provider/AuthProvider.jsx';
 import PrivateRoute from './PrivateRoute/PrivateRoute.jsx';
+import Profile from './Pages/Profile.jsx';
+import Update from './Pages/Update.jsx';
 
 const router = createBrowserRouter([
   {
@@ -38,6 +40,14 @@ const router = createBrowserRouter([
         path:'/details/:ids',
         element:<PrivateRoute><Details></Details></PrivateRoute>,
         loader:() => fetch('datas.json')
+      },
+      {
+        path:'/profile',
+        element:<PrivateRoute><Profile></Profile></PrivateRoute>
+      },
+      {
+        path:'/update',
+        element:<PrivateRoute><Update></Update></PrivateRoute>
       }
     ]
   },

@@ -1,7 +1,19 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React, { useContext } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { AuthContext } from '../Provider/AuthProvider';
 
 export default function Login() {
+  const {signinwithemail} =useContext(AuthContext);
+  const Navigate = useNavigate()
+const handlesubmit =(e)=>{
+  e.preventDefault();
+  const email = e.target.email.value
+  const password = e.target.password.value
+  signinwithemail(email,password)
+  .then( result=>console.log(result))
+  .catch(error=>console.log(error.message))
+   return Navigate('/')
+}
   return (
     <div className="hero bg-base-200 min-h-screen">
     <div className="hero-content flex-col ">
@@ -10,18 +22,18 @@ export default function Login() {
         
       </div>
       <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-        <form className="card-body">
+        <form onSubmit={handlesubmit} className="card-body">
           <div className="form-control">
             <label className="label">
               <span className="label-text">Email</span>
             </label>
-            <input type="email" placeholder="email" className="input input-bordered" required />
+            <input name='email' type="email" placeholder="email" className="input input-bordered" required />
           </div>
           <div className="form-control">
             <label className="label">
               <span className="label-text">Password</span>
             </label>
-            <input type="password" placeholder="password" className="input input-bordered" required />
+            <input name='password' type="password" placeholder="password" className="input input-bordered" required />
             <label className="label">
               <a href="#" className="label-text-alt link link-hover">Forgot password?</a>
             </label>
