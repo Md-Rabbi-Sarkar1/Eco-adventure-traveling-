@@ -2,17 +2,23 @@ import React, { useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import 'animate.css';
 import { AuthContext } from '../Provider/AuthProvider';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 
 
 export default function Register() {
    const navigat = useNavigate()
   const {createuserwithemail,signInWithGoogle,user,loading,SetLoading} = useContext(AuthContext)
-  const notify = () => toast("something wrong");
+  const notify = (e) => toast(e);
 const handlesubmit =(e)=>{
   e.preventDefault();
   const email = e.target.email.value
   const password = e.target.password.value
+  if(password.length < 6){
+    return console.log("passowed")
+  }
+  if(/[A-Z]/.test(!password)){
+    return console.log('uppercase')
+  }
   createuserwithemail(email,password)
   .then( result=>{
     console.log(result)
@@ -20,7 +26,7 @@ const handlesubmit =(e)=>{
   })
   .catch(error=>{
     console.log(error.message)
-  notify()
+  notify(error.message)
   }) 
 }
 
@@ -32,7 +38,7 @@ const handlesubmit =(e)=>{
     })
     .catch(error=>{
       console.log(error.message)
-      notify()
+      notify(error.message)
     })
 
    
@@ -43,7 +49,7 @@ const handlesubmit =(e)=>{
     <div className="hero-content flex-col ">
       <div className="text-center lg:text-left">
         <h1 className="text-5xl font-bold">Register now!</h1>
-        
+        <ToastContainer></ToastContainer>
       </div>
       <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
         <form onSubmit={handlesubmit} className="card-body">
@@ -69,7 +75,7 @@ const handlesubmit =(e)=>{
             <label className="label">
               <span className="label-text">Password</span>
             </label>
-            <input name='password' type="password" placeholder="password" className="input input-bordered" required />
+            <input name='password' type="password" placeholder="password" className="input input-bordered" pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}" title="Must contain at least one uppercase and lowercase letter, and at least 6 or more characters" />
             <label className="label">
               <a href="#" className="label-text-alt link link-hover">Forgot password?</a>
             </label>

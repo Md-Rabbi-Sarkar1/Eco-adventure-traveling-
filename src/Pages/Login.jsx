@@ -5,8 +5,8 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 export default function Login() {
-  const notify = () => toast("something wrong");
-  const {signinwithemail,user,SetLoading} =useContext(AuthContext);
+  const notify = (e) => toast(e);
+  const {signinwithemail,user,SetLoading,signInWithGoogle} =useContext(AuthContext);
   const Navigate = useNavigate()
 const handlesubmit =(e)=>{
   e.preventDefault();
@@ -21,9 +21,23 @@ const handlesubmit =(e)=>{
   })
   .catch(error=>{
     console.log(error.message)
-    return notify()
+   notify(error.message)
   })  
 
+}
+const signGoogle =()=>{
+  signInWithGoogle()
+  .then( result=>{
+    console.log(result)
+    Navigate('/')
+  })
+  .catch(error=>{
+    console.log(error.message)
+    notify(error.message)
+  })
+
+ 
+    
 }
   return (
     <div className="hero bg-base-200 min-h-screen">
@@ -39,13 +53,13 @@ const handlesubmit =(e)=>{
             <label className="label">
               <span className="label-text">Email</span>
             </label>
-            <input name='email' type="email" placeholder="email" className="input input-bordered" required />
+            <input name='email' type="email" placeholder="email" className="input input-bordered" />
           </div>
           <div className="form-control">
             <label className="label">
               <span className="label-text">Password</span>
             </label>
-            <input name='password' type="password" placeholder="password" className="input input-bordered" required />
+            <input name='password' type="password" placeholder="password" className="input input-bordered" />
             <label className="label">
               <a href="#" className="label-text-alt link link-hover">Forgot password?</a>
             </label>
@@ -53,6 +67,9 @@ const handlesubmit =(e)=>{
           <div className='flex'>
             <p>If you new go to</p>
             <Link to= '/register'><button className='rounded bg-slate-200 p-1'>Register</button></Link>
+          </div>
+          <div className="form-control mt-6">
+            <button onClick={signGoogle} className="btn btn-primary">With Google</button>
           </div>
           <div className="form-control mt-6">
             <button className="btn btn-primary">Login</button>
