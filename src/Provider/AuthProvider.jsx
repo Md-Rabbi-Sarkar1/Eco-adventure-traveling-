@@ -1,6 +1,7 @@
 import React, { createContext, useEffect, useState } from 'react'
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
 import { auth } from './Firebase';
+import { Result } from 'postcss';
 
 
 
@@ -14,18 +15,28 @@ export default function AuthProvider({ children}) {
     const [user , setUser] = useState(null)
 
     const createuserwithemail =(email,password)=>{
+      SetLoading(true);
       return createUserWithEmailAndPassword (auth,email,password)
+        
     }
 
-    const signinwithemail =async(email,password) =>{
+    const signinwithemail =(email,password) =>{
+        SetLoading(true)
       return signInWithEmailAndPassword (auth,email,password)
+      
+      
     }
 
     const signInWithGoogle = () =>{
-        return signInWithPopup(auth, provider)   
+      
+        SetLoading(true)
+        return signInWithPopup(auth, provider) 
+
     }
     const logOutAccount =() => {
+      SetLoading(true)
         return signOut(auth)
+        
     }
 
      useEffect(()=>{

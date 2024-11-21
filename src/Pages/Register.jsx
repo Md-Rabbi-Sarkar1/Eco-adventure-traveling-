@@ -2,28 +2,41 @@ import React, { useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import 'animate.css';
 import { AuthContext } from '../Provider/AuthProvider';
+import { toast } from 'react-toastify';
 
 
 export default function Register() {
    const navigat = useNavigate()
   const {createuserwithemail,signInWithGoogle,user,loading,SetLoading} = useContext(AuthContext)
- 
+  const notify = () => toast("something wrong");
 const handlesubmit =(e)=>{
   e.preventDefault();
   const email = e.target.email.value
   const password = e.target.password.value
   createuserwithemail(email,password)
-  .then(result=>console.log(result))
-  .catch(error=>console.log(error.message))
-  return navigat('/')
+  .then( result=>{
+    console.log(result)
+     navigat('/')
+  })
+  .catch(error=>{
+    console.log(error.message)
+  notify()
+  }) 
 }
 
   const signGoogle =()=>{
     signInWithGoogle()
-    .then(result=>console.log(result))
-    .catch(error=>console.log(error.massege))
+    .then( result=>{
+      console.log(result)
+      navigat('/')
+    })
+    .catch(error=>{
+      console.log(error.message)
+      notify()
+    })
+
    
-      return navigat('/')  
+      
   }
   return (
     <div  className="hero bg-base-200 min-h-screen">

@@ -4,6 +4,7 @@ import { useLoaderData } from 'react-router-dom'
 import Data from './Data';
 
 
+
 export default function Home() {
     const datas = useLoaderData();
     // console.log(datas)
@@ -12,6 +13,7 @@ export default function Home() {
        <Slider></Slider>
        <h1 className='text-4xl text-center my-5'>See Our Adventure</h1>
        {datas.map((data,index)=><Data key={index} data={data}></Data>)}
+       
     </div>
   )
 }
