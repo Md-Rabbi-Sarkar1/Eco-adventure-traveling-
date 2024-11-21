@@ -21,7 +21,7 @@ const handlesubmit =(e)=>{
   })
   .catch(error=>{
     console.log(error.message)
-   notify(error.message)
+
   })  
 
 }
@@ -33,7 +33,7 @@ const signGoogle =()=>{
   })
   .catch(error=>{
     console.log(error.message)
-    notify(error.message)
+
   })
 
  

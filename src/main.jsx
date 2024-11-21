@@ -16,9 +16,13 @@ import AuthProvider from './Provider/AuthProvider.jsx';
 import PrivateRoute from './PrivateRoute/PrivateRoute.jsx';
 import Profile from './Pages/Profile.jsx';
 import Update from './Pages/Update.jsx';
+import DynamicTitle from './DynamicTitle.jsx';
 
 const router = createBrowserRouter([
+  <DynamicTitle></DynamicTitle>,
+
   {
+    
     path: "/",
     element: <Layout></Layout>,
     errorElement:<ErrorElement></ErrorElement>,

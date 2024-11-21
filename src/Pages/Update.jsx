@@ -1,6 +1,21 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { AuthContext } from '../Provider/AuthProvider';
+import { Result } from 'postcss';
 
 export default function Update() {
+  const {updateprofile} = useContext(AuthContext);
+  const handlesubmit = () =>{
+    e.preventDefault(e);
+  const name = e.target.name.value
+  const photourl = e.target.photourl.value
+   updateprofile({displayName: {name}, photoURL:{photourl}})
+   .then(result =>{
+    console.log(result)
+   })
+   .catch(error =>{
+    console.log(error.massege)
+   })
+  }
   return (
     <div  className="hero bg-base-200 min-h-screen">
     <div className="hero-content flex-col ">
@@ -9,18 +24,18 @@ export default function Update() {
         
       </div>
       <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-        <form className="card-body">
+        <form onSubmit={handlesubmit} className="card-body">
           <div className="form-control">
             <label className="label">
               <span className="label-text">Name</span>
             </label>
-            <input type="text" placeholder="Your Name" className="input input-bordered" required />
+            <input name='name' type="text" placeholder="Your Name" className="input input-bordered" required />
           </div>
           <div className="form-control">
             <label className="label">
               <span className="label-text">Photo Url</span>
             </label>
-            <input type="text" placeholder="Your Photo Url" className="input input-bordered" required />
+            <input name='photourl' type="text" placeholder="Your Photo Url" className="input input-bordered" required />
           </div>
          
          

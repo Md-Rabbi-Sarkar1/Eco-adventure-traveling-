@@ -11,7 +11,6 @@ export default function Nav() {
     logOutAccount()
       .then(result => console.log(result))
       .catch(error => console.log(error.messege))
-      
   }
   return (
     <div className="navbar bg-slate-200">

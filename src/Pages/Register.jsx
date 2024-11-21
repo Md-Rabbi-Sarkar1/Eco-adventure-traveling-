@@ -26,7 +26,7 @@ const handlesubmit =(e)=>{
   })
   .catch(error=>{
     console.log(error.message)
-  notify(error.message)
+  
   }) 
 }
 
@@ -38,7 +38,6 @@ const handlesubmit =(e)=>{
     })
     .catch(error=>{
       console.log(error.message)
-      notify(error.message)
     })
 
    

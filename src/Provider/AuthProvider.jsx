@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState } from 'react'
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import { auth } from './Firebase';
 import { Result } from 'postcss';
 
@@ -38,6 +38,12 @@ export default function AuthProvider({ children}) {
         return signOut(auth)
         
     }
+    const updateprofile =() =>{
+     
+      const user = auth.currentUser
+      return updateProfile(user)
+         
+    }
 
      useEffect(()=>{
        const unsubscribe = onAuthStateChanged(auth,currentUser=>{
@@ -57,7 +63,8 @@ export default function AuthProvider({ children}) {
     SetLoading,
     logOutAccount,
     signinwithemail,
-    createuserwithemail
+    createuserwithemail,
+    updateprofile,
   }
 
   return (
